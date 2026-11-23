@@ -925,6 +925,9 @@
   .dep-wrap{gap:0}
   .dep-row{padding:16px 0 50px;margin-bottom:-22px}
   .dep-row:last-child{margin-bottom:0}
+  /* modelos de portfólio: etiqueta do modelo e de quem é o exemplo */
+  .ex-modelo{display:inline-block;margin:2px 0 6px;padding:4px 11px;border-radius:999px;background:linear-gradient(90deg,#C72D67,#EA70A5);color:#fff;font-family:var(--font-title);font-weight:800;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+  .ex-de{display:block;margin-top:6px;font-size:.78rem;color:#8e8792}
   /* reflexo dos botões fica sempre dentro do botão (link inline não corta o que passa da borda) */
   .nav-links .nav-cta{display:inline-block}
   /* MENU no celular: "Área da cliente" e "Quero o meu" separados, um embaixo do outro */
@@ -1155,16 +1158,6 @@
         <a class="cmp-link" id="cmpLink" href="#" target="_blank" rel="noopener">Ver o portfólio completo <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="container two-cols">
-      <div class="list-card pains glass reveal">
-        <h2>Se você não <em>aguenta mais…</em></h2>
-        <ul class="check-list" id="pains"></ul>
-      </div>
-      <div class="list-card dreams glass reveal">
-        <h2><em>Imagine</em> se…</h2>
-        <ul class="check-list" id="dreams"></ul>
-      </div>
-    </div>
     <div class="container center reveal" style="margin-top:44px;margin-bottom:0">
       <a href="#" class="btn btn-lime js-wa">Quero criar o meu portfólio</a>
     </div>
@@ -1250,8 +1243,8 @@
     <div class="container">
       <div class="center reveal">
         <span class="eyebrow">Portfólios personalizados</span>
-        <h2 class="section-title" id="exemplos-title">Alguns portfólios que eu <em>criei</em></h2>
-        <p class="section-lead">Cada creator tem a sua identidade. Clique para ver mais.</p>
+        <h2 class="section-title" id="exemplos-title">Modelos de <em>portfólio</em></h2>
+        <p class="section-lead">Eu entrego o seu portfólio em 3 formatos. Veja um exemplo de cada um e clique para abrir completo.</p>
       </div>
       <!-- Os exemplos vêm do array EXAMPLES no script -->
       <div class="examples" id="examples"></div>
@@ -1488,9 +1481,9 @@ const FEATURES = [
    url:   link do portfólio publicado (deixe "" se não tiver) */
 const EXAMPLES = [
   /* três formatos diferentes: site real, Canva que imita site e portfólio Canva tradicional */
-  { name:"Luana Guimarães",  niche:"Site real: animado e interativo",            cover:"img/exemplo-luana.jpg",  url:"https://luanaguimaraes.com.br" },
-  { name:"Camila Santos",    niche:"Canva que imita site: estratégico e editável", cover:"img/exemplo-camila.jpg", url:"https://lariwiechetek.my.canva.site/portf-lio-camila-santos" },
-  { name:"Raissa Zipolato",  niche:"Portfólio Canva: criativo e editável",        cover:"img/exemplo-raissa.jpg", url:"https://lariwiechetek.my.canva.site/portf-lio-raissa" }
+  { modelo:"Modelo 1", name:"Site real",            niche:"Animado e interativo, com o seu próprio endereço na internet.", exemplo:"Luana Guimarães", cover:"img/exemplo-luana.jpg",  url:"https://luanaguimaraes.com.br" },
+  { modelo:"Modelo 2", name:"Canva que imita site", niche:"Estratégico e editável: parece um site, mas você mesma edita no Canva.", exemplo:"Camila Santos", cover:"img/exemplo-camila.jpg", url:"https://lariwiechetek.my.canva.site/portf-lio-camila-santos" },
+  { modelo:"Modelo 3", name:"Portfólio no Canva",   niche:"Criativo e editável: o formato clássico, direto no seu Canva.", exemplo:"Raissa Zipolato", cover:"img/exemplo-raissa.jpg", url:"https://lariwiechetek.my.canva.site/portf-lio-raissa" }
 ];
 
 /* Antes x depois
@@ -2055,8 +2048,8 @@ const ribbonHTML = RIBBON.map(t => `<span>${esc(t)}</span>`).join("");
 ["#ribbon1","#ribbon2","#ribbon3"].forEach(id => { $(id).innerHTML = ribbonHTML + (reduceMotion ? "" : ribbonHTML); });
 
 /* Dores e desejos */
-$("#pains").innerHTML  = PAINS.map(t => `<li><span class="mark" aria-hidden="true">✕</span><span>${esc(t)}</span></li>`).join("");
-$("#dreams").innerHTML = DREAMS.map(t => `<li><span class="mark" aria-hidden="true">✓</span><span>${esc(t)}</span></li>`).join("");
+if ($("#pains")) $("#pains").innerHTML  = PAINS.map(t => `<li><span class="mark" aria-hidden="true">✕</span><span>${esc(t)}</span></li>`).join("");
+if ($("#dreams")) $("#dreams").innerHTML = DREAMS.map(t => `<li><span class="mark" aria-hidden="true">✓</span><span>${esc(t)}</span></li>`).join("");
 
 /* O que você recebe */
 /* "Bastidores do design": cada cartão tem uma mini tela animada mostrando o benefício acontecendo.
@@ -2172,8 +2165,8 @@ function holoFollow(el, target){
 })();
 /* Exemplos */
 $("#examples").innerHTML = EXAMPLES.map((e, i) => {
-  const inner = `${mediaBlock(e.cover, "print do portfólio 9:16", "Portfólio de " + e.name, i % 2 ? "alt" : "")}
-    <h3>${esc(e.name)}</h3><p>${esc(e.niche)}</p>${e.url ? '<span class="see">Ver o portfólio completo →</span>' : ""}`;
+  const inner = `${mediaBlock(e.cover, "print do portfólio 9:16", e.name + ": exemplo de " + (e.exemplo || e.name), i % 2 ? "alt" : "")}
+    ${e.modelo ? `<span class="ex-modelo">${esc(e.modelo)}</span>` : ""}<h3>${esc(e.name)}</h3><p>${esc(e.niche)}</p>${e.exemplo ? `<small class="ex-de">Exemplo: ${esc(e.exemplo)}</small>` : ""}${e.url ? '<span class="see">Ver exemplo completo →</span>' : ""}`;
   return e.url
     ? `<a class="example glass reveal" href="${esc(e.url)}" target="_blank" rel="noopener">${inner}</a>`
     : `<article class="example glass reveal">${inner}</article>`;
