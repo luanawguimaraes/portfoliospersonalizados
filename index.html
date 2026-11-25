@@ -925,6 +925,10 @@
   .dep-wrap{gap:0}
   .dep-row{padding:16px 0 50px;margin-bottom:-22px}
   .dep-row:last-child{margin-bottom:0}
+  /* preço promocional de fim de ano */
+  .pkg-promo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 6px;font-family:var(--font-title)}
+  .pkg-promo span{padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#C72D67,#EA70A5);color:#fff;font-weight:800;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase}
+  .pkg-promo s{color:#9a9090;font-weight:700;font-size:.95rem;text-decoration-color:#DE3F80;text-decoration-thickness:2px}
   /* modelos de portfólio: etiqueta do modelo e de quem é o exemplo */
   .ex-modelo{display:inline-block;margin:2px 0 6px;padding:4px 11px;border-radius:999px;background:linear-gradient(90deg,#C72D67,#EA70A5);color:#fff;font-family:var(--font-title);font-weight:800;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
   .ex-de{display:block;margin-top:6px;font-size:.78rem;color:#8e8792}
@@ -1553,7 +1557,8 @@ const PACKAGES = [
   },
   {
     tag: "Pacote Essencial",
-    price: 400,
+    price: 300,
+    oldPrice: 400,
     title: "Site portfólio personalizado",
     sub: "Site personalizado com animações",
     flag: "",
@@ -1573,7 +1578,8 @@ const PACKAGES = [
   },
   {
     tag: "Pacote Premium",
-    price: 600,
+    price: 500,
+    oldPrice: 600,
     title: "Site portfólio completo",
     sub: "Mais animações, mais solicitações futuras e link na bio de brinde",
     flag: "Mais completo",
@@ -1598,7 +1604,7 @@ const PACKAGES = [
 const FAQ = [
   { q:"Qual é o prazo de entrega?", a:"O prazo de produção é de até 15 dias úteis, contados a partir do momento em que todo o material necessário é recebido." },
   { q:"Como funciona o pagamento?", a:"No PIX, 50% para iniciar a produção e 50% após a entrega do portfólio pronto. No cartão de crédito, o pagamento é feito através de link de pagamento." },
-  { q:"Quanto custa?", a:"O Pacote Canva custa R$ 200, o Pacote Essencial R$ 400 e o Pacote Premium R$ 600. Escolha o que faz mais sentido para você e clique em quero esse pacote: eu te respondo no WhatsApp." },
+  { q:"Quanto custa?", a:"O Pacote Canva custa R$ 200. Na promoção de fim de ano, o Pacote Essencial sai de R$ 400 por R$ 300 e o Pacote Premium de R$ 600 por R$ 500. Escolha o que faz mais sentido para você e clique em quero esse pacote: eu te respondo no WhatsApp." },
   { q:"Qual a diferença entre os pacotes?", a:"O Pacote Canva é um portfólio estático, com carrossel de marcas e botões clicáveis, que você mesma consegue editar depois no seu Canva. O Essencial e o Premium são sites com animações, vídeos e domínio próprio. O Premium é multilíngue, em português, inglês e espanhol." },
   { q:"Posso pedir alterações?", a:"Sim. O Pacote Canva inclui 1 rodada de ajuste simples, sem alterar a estrutura do portfólio. O Essencial e o Premium incluem 2 rodadas de ajustes básicos." },
   { q:"Preciso ter Canva Pro?", a:"Só no Pacote Canva, para publicar o portfólio como site dentro do Canva. A plataforma passou a exigir o plano Pro para a publicação de sites. Sem a assinatura ativa, não é possível finalizar essa etapa." },
@@ -2196,7 +2202,7 @@ $("#packages").innerHTML = PACKAGES.map(p => {
     <span class="pkg-tag">${esc(p.tag)}</span>
     <h3>${esc(p.title)}</h3>
     <p class="pkg-sub">${esc(p.sub)}</p>
-    ${p.price ? `<p class="pkg-price"><small>R$</small><b>${p.price}</b></p>` : ""}
+    ${p.oldPrice ? `<p class="pkg-promo"><span>Promoção de fim de ano</span><s>De R$ ${p.oldPrice}</s></p>` : ""}${p.price ? `<p class="pkg-price"><small>R$</small><b>${p.price}</b></p>` : ""}
     ${p.highlight ? `<p class="pkg-highlight">${esc(p.highlight)}</p>` : ""}
     <ul class="includes">${p.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
     ${p.note ? `<p class="pkg-note">${esc(p.note)}</p>` : ""}
