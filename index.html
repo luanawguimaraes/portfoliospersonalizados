@@ -227,9 +227,10 @@
   .mini-canva{display:grid;grid-template-columns:28px 1fr;height:100%}
   .mini-canva .lat{background:#2B2B2B;display:flex;flex-direction:column;gap:6px;padding:8px 6px}
   .mini-canva .lat i{height:12px;border-radius:3px;background:rgba(255,255,255,.25)}
-  .mini-canva .area{display:grid;place-items:center;background:#ECE6EA}
-  .mini-canva .area img{width:56px;aspect-ratio:3/5;object-fit:cover;object-position:top;border-radius:4px;box-shadow:0 8px 16px -8px rgba(0,0,0,.5)}
-  .mini-canva .area em{position:absolute;right:8px;top:8px;font-style:normal;font-size:9px;font-weight:900;background:#7D2AE8;color:#fff;border-radius:5px;padding:2px 6px}
+  .mini-canva .area{overflow:hidden;background:#ECE6EA;height:100%}
+  .mini-canva .area img{width:100%;display:block;animation:sobeC 14s ease-in-out infinite alternate}
+  @keyframes sobeC{to{transform:translateY(calc(-100% + 130px))}}
+  .mini-canva em{position:absolute;right:8px;top:8px;font-style:normal;font-size:9px;font-weight:900;background:#7D2AE8;color:#fff;border-radius:5px;padding:2px 6px}
   .mini-site .barra{display:flex;align-items:center;gap:4px;padding:7px 9px;background:#F4ECEF}
   .mini-site .barra i{width:7px;height:7px;border-radius:50%;background:#D9C3CD}
   .mini-site .barra span{flex:1;margin-left:4px;background:#fff;border-radius:6px;font-size:9.5px;color:#8E7F86;padding:1px 8px;font-weight:700}
@@ -321,7 +322,7 @@
 
   .revela{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
   .revela.visivel{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}.btn::after,.faixa .trilho,.dep .trilho,.mini-site .corpo img,.tela-ad img.rolando{animation:none}}
+  @media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}.btn::after,.faixa .trilho,.dep .trilho,.mini-site .corpo img,.mini-canva .area img,.tela-ad img.rolando{animation:none}}
 
   @media (max-width:960px){
     .hero .wrap,.ad,.sobre{grid-template-columns:1fr}
@@ -818,7 +819,7 @@ $("#rostos").innerHTML = TRABALHOS.slice(0, 5).map(t => `<i style="background-im
 // pacotes
 {
   const mini = p => p.tipo === "canva"
-    ? `<div class="mini-canva"><div class="lat"><i></i><i></i><i></i><i></i></div><div class="area"><img src="img/capa/camila-santos-1.jpg" alt=""><em>Canva</em></div></div>`
+    ? `<div class="mini-canva"><div class="lat"><i></i><i></i><i></i><i></i></div><div class="area"><img src="img/exemplo-camila.jpg" alt=""></div><em>Canva</em></div>`
     : `<div class="mini-site"><div class="barra"><i></i><i></i><i></i><span>seunome.com.br</span></div><div class="corpo"><img src="img/exemplo-luana.jpg" alt=""></div><span class="anim">${esc(p.anim)}</span></div>`;
   $("#pacGrid").innerHTML = PACOTES.map(p => `
     <div class="pac ${p.flag ? "dest" : ""} revela">
@@ -851,8 +852,8 @@ ligarWa();
 // aparecer ao rolar
 // ---------- carrosséis de exemplo ----------
 const CARROSSEIS = {
-  lari:  { nome: "Larissa", sub: "Carrossel · portfólio UGC", slides: ["img/car-lari-1.jpg", "img/car-lari-2.jpg", "img/car-lari-video.mp4", "img/car-lari-3.jpg", "img/car-lari-4.jpg", "img/car-lari-5.jpg"] },
-  julia: { nome: "Júlia Isabela", sub: "Carrossel · portfólio UGC", slides: ["img/car-julia-1.jpg", "img/car-julia-2.jpg", "img/car-julia-3.jpg", "img/car-julia-video.mp4", "img/car-julia-4.jpg", "img/car-julia-5.jpg"] }
+  lari:  { nome: "Larissa", sub: "Carrossel · portfólio UGC", slides: ["img/car-lari-1.jpg", "img/car-lari-2.jpg", "img/car-lari-3.jpg", "img/car-lari-beleza.mp4", "img/car-lari-4.jpg", "img/car-lari-5.jpg"] },
+  julia: { nome: "Júlia Isabela", sub: "Carrossel · portfólio UGC", slides: ["img/car-julia-1.jpg", "img/car-julia-2.jpg", "img/car-julia-3.jpg", "img/car-julia-4.jpg", "img/car-julia-video.mp4", "img/car-julia-5.jpg"] }
 };
 document.querySelectorAll(".post[data-car]").forEach((el, n) => {
   const c = CARROSSEIS[el.dataset.car];
